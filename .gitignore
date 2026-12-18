@@ -1,0 +1,5 @@
+node_modules/
+dist/
+*.log
+com.onkelhomie.quickgen.sdPlugin/bin/
+com.onkelhomie.quickgen.sdPlugin/logs/

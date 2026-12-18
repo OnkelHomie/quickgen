@@ -1,0 +1,106 @@
+{
+  "$schema": "https://schemas.elgato.com/streamdeck/plugins/manifest.json",
+  "Name": "Quickgen",
+  "Version": "1.0.0.0",
+  "Author": "OnkelHomie",
+  "UUID": "com.onkelhomie.quickgen",
+  "Description": "One press, one fresh value in your clipboard: UUIDs, passwords, timestamps, dice rolls and coin flips. Works offline, collects nothing.",
+  "Category": "Quickgen",
+  "CategoryIcon": "imgs/category",
+  "Icon": "imgs/plugin",
+  "CodePath": "bin/plugin.js",
+  "SDKVersion": 3,
+  "Software": {
+    "MinimumVersion": "7.1"
+  },
+  "OS": [
+    {
+      "Platform": "windows",
+      "MinimumVersion": "10"
+    }
+  ],
+  "Nodejs": {
+    "Version": "24"
+  },
+  "Actions": [
+    {
+      "Name": "UUID & IDs",
+      "UUID": "com.onkelhomie.quickgen.uuid",
+      "Icon": "imgs/uuid",
+      "Tooltip": "Copies a new UUID v4, UUID v7, ULID or NanoID.",
+      "Controllers": [
+        "Keypad"
+      ],
+      "UserTitleEnabled": false,
+      "PropertyInspectorPath": "ui/inspector.html",
+      "States": [
+        {
+          "Image": "imgs/key-uuid"
+        }
+      ]
+    },
+    {
+      "Name": "Password",
+      "UUID": "com.onkelhomie.quickgen.password",
+      "Icon": "imgs/password",
+      "Tooltip": "Copies a strong random password.",
+      "Controllers": [
+        "Keypad"
+      ],
+      "UserTitleEnabled": false,
+      "PropertyInspectorPath": "ui/inspector.html",
+      "States": [
+        {
+          "Image": "imgs/key-password"
+        }
+      ]
+    },
+    {
+      "Name": "Timestamp",
+      "UUID": "com.onkelhomie.quickgen.timestamp",
+      "Icon": "imgs/time",
+      "Tooltip": "Copies the current time as Unix, ISO 8601, date or time.",
+      "Controllers": [
+        "Keypad"
+      ],
+      "UserTitleEnabled": false,
+      "PropertyInspectorPath": "ui/inspector.html",
+      "States": [
+        {
+          "Image": "imgs/key-time"
+        }
+      ]
+    },
+    {
+      "Name": "Dice",
+      "UUID": "com.onkelhomie.quickgen.dice",
+      "Icon": "imgs/dice",
+      "Tooltip": "Rolls one or more dice and copies the total.",
+      "Controllers": [
+        "Keypad"
+      ],
+      "UserTitleEnabled": false,
+      "PropertyInspectorPath": "ui/inspector.html",
+      "States": [
+        {
+          "Image": "imgs/key-dice"
+        }
+      ]
+    },
+    {
+      "Name": "Coin Flip",
+      "UUID": "com.onkelhomie.quickgen.coin",
+      "Icon": "imgs/coin",
+      "Tooltip": "Flips a coin and copies Heads or Tails.",
+      "Controllers": [
+        "Keypad"
+      ],
+      "UserTitleEnabled": false,
+      "States": [
+        {
+          "Image": "imgs/key-coin"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Quickgen</title>
+<style>
+  body{background:#2d2d2d;color:#d8d8d8;font:12px "Segoe UI",Helvetica,Arial,sans-serif;margin:10px}
+  .row{margin:10px 0}label{display:block;margin-bottom:4px}
+  input[type=number],select{width:100%;box-sizing:border-box;background:#3d3d3d;color:#fff;border:1px solid #555;padding:5px;border-radius:3px}
+  .check{display:flex;align-items:center;gap:8px;margin:10px 0}.check label{margin:0}
+  small{color:#9aa4b2;display:block;margin-top:14px;line-height:1.4}.hide{display:none}
+</style></head><body>
+<div id="uuid" class="hide"><div class="row"><label for="u-kind">Type</label>
+  <select id="u-kind" data-k="kind"><option value="v4">UUID v4 (random)</option><option value="v7">UUID v7 (sortable by time)</option><option value="ulid">ULID</option><option value="nanoid">NanoID (21 characters)</option></select></div></div>
+<div id="password" class="hide">
+  <div class="row"><label for="p-len">Length (8 to 64)</label><input id="p-len" type="number" min="8" max="64" data-k="length"></div>
+  <div class="check"><input id="p-sym" type="checkbox" data-k="symbols"><label for="p-sym">Include symbols</label></div>
+  <div class="check"><input id="p-amb" type="checkbox" data-k="ambiguous"><label for="p-amb">Allow look-alike characters (l, I, O, 0, 1)</label></div></div>
+<div id="timestamp" class="hide"><div class="row"><label for="t-kind">Format</label>
+  <select id="t-kind" data-k="kind"><option value="unix">Unix seconds</option><option value="unix-ms">Unix milliseconds</option><option value="iso">ISO 8601 (UTC)</option><option value="date">Date (local)</option><option value="time">Time (local)</option></select></div></div>
+<div id="dice" class="hide">
+  <div class="row"><label for="d-sides">Die</label><select id="d-sides" data-k="sides"><option>4</option><option>6</option><option>8</option><option>10</option><option>12</option><option>20</option><option>100</option></select></div>
+  <div class="row"><label for="d-count">Number of dice (1 to 10)</label><input id="d-count" type="number" min="1" max="10" data-k="count"></div></div>
+<div id="coin" class="hide"><small>Nothing to set. Press the key to flip.</small></div>
+<small>Every value is generated on your computer and copied to the clipboard. Nothing is sent anywhere.</small>
+<script>
+const DEFAULTS = { uuid: { kind: 'v4' }, password: { length: 20, symbols: true, ambiguous: false }, timestamp: { kind: 'unix' }, dice: { sides: '6', count: 1 }, coin: {} };
+let ws, uuid, which, settings = {};
+const send = (o) => ws.send(JSON.stringify(o));
+function paint() {
+  const box = document.getElementById(which); if (!box) return;
+  box.classList.remove('hide');
+  box.querySelectorAll('[data-k]').forEach((el) => {
+    const v = settings[el.dataset.k];
+    if (el.type === 'checkbox') el.checked = !!v; else el.value = v ?? '';
+    el.onchange = () => {
+      settings[el.dataset.k] = el.type === 'checkbox' ? el.checked : el.type === 'number' ? Number(el.value) : el.value;
+      send({ event: 'setSettings', context: uuid, payload: settings });
+    };
+  });
+}
+window.connectElgatoStreamDeckSocket = (port, id, registerEvent, _info, actionInfo) => {
+  uuid = id;
+  const a = JSON.parse(actionInfo);
+  which = a.action.split('.').pop();
+  settings = { ...(DEFAULTS[which] || {}), ...(a.payload.settings || {}) };
+  ws = new WebSocket('ws://127.0.0.1:' + port);
+  ws.onopen = () => { send({ event: registerEvent, uuid }); paint(); };
+};
+</script></body></html>

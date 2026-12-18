@@ -2,6 +2,8 @@
 
 One press, one fresh value in your clipboard. A small Stream Deck plugin for the generators you reach for every day.
 
+![Quickgen: UUID, password, timestamp, dice and coin keys](marketplace/thumbnail.png)
+
 | Key | What it copies |
 |---|---|
 | **UUID & IDs** | UUID v4, UUID v7, ULID or NanoID |
@@ -11,6 +13,13 @@ One press, one fresh value in your clipboard. A small Stream Deck plugin for the
 | **Coin Flip** | Heads or Tails |
 
 Each key confirms the copy on the key itself and shows a short preview. Dice and coin keep their result on the key for a few seconds.
+
+## Screenshots
+
+![Five generators, one key each](marketplace/gallery-1-overview.png)
+![Each key confirms the copy and shows a short preview](marketplace/gallery-2-copied.png)
+![Choose the format you need](marketplace/gallery-3-formats.png)
+![Offline and private](marketplace/gallery-4-private.png)
 
 ## Privacy
 
